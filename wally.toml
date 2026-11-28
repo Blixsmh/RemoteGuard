@@ -1,0 +1,11 @@
+[package]
+name = "blixsmh/remoteguard"
+description = "Server side rate limiting, argument validation and abuse scoring for Roblox remotes"
+version = "0.1.0"
+license = "MIT"
+authors = ["Blixsmh"]
+realm = "server"
+registry = "https://github.com/UpliftGames/wally-index"
+include = ["src", "src/**", "default.project.json", "wally.toml", "README.md", "LICENSE"]
+
+[dependencies]

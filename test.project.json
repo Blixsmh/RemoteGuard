@@ -1,0 +1,16 @@
+{
+  "name": "RemoteGuard-tests",
+  "tree": {
+    "$className": "DataModel",
+    "ServerStorage": {
+      "RemoteGuard": {
+        "$path": "src"
+      }
+    },
+    "ServerScriptService": {
+      "Tests": {
+        "$path": "tests"
+      }
+    }
+  }
+}
