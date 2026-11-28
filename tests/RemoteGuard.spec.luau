@@ -27,9 +27,11 @@ return function(RemoteGuard: any)
 
 	-- fake clock so rate limit and decay tests don't need to wait
 	local now = 0
-	RemoteGuard.configure({ clock = function()
-		return now
-	end })
+	RemoteGuard.configure({
+		clock = function()
+			return now
+		end,
+	})
 
 	test("number rejects NaN, inf and wrong types", function()
 		local check = S.number()

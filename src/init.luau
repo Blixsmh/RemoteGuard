@@ -244,7 +244,8 @@ function GuardClass.OnInvoke(self: any, handler: (player: Player, ...any) -> ...
 	assert(remote:IsA("RemoteFunction"), "OnInvoke only works on RemoteFunction")
 
 	local name = self.Name
-	;(remote :: RemoteFunction).OnServerInvoke = function(player: Player, ...)
+	local remoteFunction = remote :: RemoteFunction
+	remoteFunction.OnServerInvoke = function(player: Player, ...)
 		if not self:Check(player, ...) then
 			return nil
 		end
