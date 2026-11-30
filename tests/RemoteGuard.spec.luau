@@ -98,6 +98,31 @@ return function(RemoteGuard: any)
 		expect(not numOrString(true))
 	end)
 
+	test("boolean, any and custom", function()
+		expect(S.boolean()(true))
+		expect(S.boolean()(false))
+		expect(not S.boolean()(1))
+		expect(not S.boolean()("true"))
+
+		-- anything a client can send, including nil, but not functions or threads
+		local anything = S.any()
+		expect(anything(nil) and anything(1) and anything("x") and anything({}) and anything(Vector3.zero))
+		expect(not anything(function() end))
+		expect(not anything(coroutine.create(function() end)))
+
+		expect(S.custom(function(value)
+			return value == "ok"
+		end)("ok"))
+		local ok, reason = S.custom(function()
+			return false
+		end, "nope")("x")
+		expect(not ok and reason == "nope", "custom reason should be returned")
+		ok, reason = S.custom(function()
+			return false
+		end)("x")
+		expect(not ok and reason == "custom check failed", "custom check should use the default reason")
+	end)
+
 	test("array rejects holes, extra keys and long tables", function()
 		local check = S.array(S.number(), { max = 3 })
 		expect(check({ 1, 2, 3 }))
