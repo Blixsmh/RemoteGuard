@@ -175,6 +175,20 @@ rojo build test.project.json -o tests.rbxl
 
 Open `tests.rbxl` and press Run. The output says how many tests passed.
 
+## FAQ
+
+### Does this replace checking game logic on the server?
+
+No. RemoteGuard makes sure the data has the right shape and isn't being spammed. Whether the player is actually allowed to do the thing (in a match, owns the item, close enough to the ball) still belongs in your middleware or handler.
+
+### Why doesn't device trust change anything in Studio?
+
+Every player is Pending in Studio, and Pending uses the normal rate, so trust scaling only does something on live servers.
+
+### Can I run it on the client?
+
+No, it's server only. Client side checks can be bypassed, so there's nothing to gain from running it there.
+
 ## License
 
 MIT
